@@ -20,7 +20,7 @@ define KernelPackage/vrx518_ep
   CATEGORY:=Kernel modules
   SUBMENU:=Network Devices
   TITLE:=VRX518 EP Support
-  DEPENDS:=@TARGET_ipq40xx +vrx518_aca_fw
+  DEPENDS:=@(TARGET_ipq40xx||TARGET_intel_mips_xrx500) +vrx518_aca_fw
   AUTOLOAD:=$(call AutoLoad,26,vrx518)
   FILES:=$(PKG_BUILD_DIR)/vrx518.ko
 endef

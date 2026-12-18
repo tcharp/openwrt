@@ -37,7 +37,7 @@ define KernelPackage/$(PKG_NAME)
     CONFIG_ATM_LANE=m \
     CONFIG_ATM_MPOA=m \
     CONFIG_ATM_MPOA_INTEL_DSL_PHY_SUPPORT=y
-  DEPENDS:=@TARGET_ipq40xx +kmod-vrx518_ep +vrx518_ppe_fw +kmod-crypto-md5 +kmod-atm +kmod-ipoa +br2684ctl
+  DEPENDS:=@(TARGET_ipq40xx||TARGET_intel_mips_xrx500) +kmod-vrx518_ep +vrx518_ppe_fw +kmod-crypto-md5 +kmod-atm +kmod-ipoa +br2684ctl
   AUTOLOAD:=$(call AutoLoad,35,vrx518_tc)
   FILES:=$(PKG_BUILD_DIR)/$(PLAT_DIR)/$(PKG_NAME).ko
 endef
