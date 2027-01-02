@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * DrayTek Vigor165, a VDSL2 35b modem. The Vigor166 with a VRX518 in place
+ * of the VRX618: DrayTek builds the firmware of both from one tree, and their
+ * boot loader calls itself "Vigor165/166-DrayBoot".
+ *
+ * What is taken over from the Vigor166 was compared with the vendor's
+ * firmware 4.2.7 for the Vigor165 (v165_427_STD.all):
+ *
+ *  - lamps: the firmware drives GPIO 1, 4, 6 and 10, on is high
+ *  - reset key: GPIO 0, input with pull-up
+ *  - DSL chip: PCIe RC2 at 0x18e00000, reset on GPIO 11, the same node as in
+ *    the Vigor166's vendor device tree. The driver knows 8086:09a9 only,
+ *    which is the VRX518
+ *  - flash: the image goes to 0x100000 and may be 0xf00000 bytes long, the
+ *    Ethernet address is read from 0x3fff8
+ *  - memory: the initial stack is at the top of 128 MiB
+ *
+ * On a unit the flash, the switch and the VRX518 behind the PCIe port work
+ * with this, the DSL lamp is the one named here and lan1 is the socket P1.
+ * The firmware does not tell which line the other lamps are on. That is taken
+ * from the Vigor166 and not checked yet.
+ */
+#include "draytek_vigor166.dts"
+
+/ {
+	model = "DrayTek Vigor165";
+	compatible = "draytek,vigor165", "intel,xrx500";
+
+	aliases {
+		led-dsl = &{/leds/led-2};
+	};
+};

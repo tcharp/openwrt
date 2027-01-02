@@ -22,7 +22,10 @@ name that starts with "v166" and ends in ".bin": there it checks that the
 first word equals the file size and that the sum is right.
 
 Usage:
-  drayos-image.py LOADER.bin KERNEL.uImage OUTPUT OFFSET [VERSION]
+  drayos-image.py LOADER.bin KERNEL.uImage OUTPUT OFFSET [VERSION [MODEL]]
+
+MODEL is the four letters the vendor's header has at 0x18, "v166" (the
+default) or "v165".
 """
 import struct
 import sys
@@ -32,12 +35,15 @@ MAX = 0xf00000
 
 
 def main():
-    if len(sys.argv) not in (5, 6):
+    if len(sys.argv) not in (5, 6, 7):
         sys.exit(__doc__)
     loader = open(sys.argv[1], "rb").read()
     kernel = open(sys.argv[2], "rb").read()
     offset = int(sys.argv[4], 0)
-    version = sys.argv[5] if len(sys.argv) == 6 else "OpenWrt"
+    version = sys.argv[5] if len(sys.argv) > 5 else "OpenWrt"
+    model = sys.argv[6].encode() if len(sys.argv) > 6 else b"v166"
+    if len(model) != 4:
+        sys.exit("the model has to have four letters")
 
     if offset % 4 or HEADER + len(loader) > offset:
         sys.exit("loader of %d bytes does not fit in front of 0x%x"
@@ -50,7 +56,7 @@ def main():
     # "any product" where it looks at all.
     head = bytearray(HEADER)
     head[4:8] = b"\xff\xff\xff\xff"
-    head[0x18:0x1c] = b"v166"
+    head[0x18:0x1c] = model
     v = version.encode()[:31]
     head[0x20:0x20 + len(v)] = v
 

@@ -69,7 +69,7 @@ platform_ubi_is_foreign() {
 
 platform_check_image() {
 	case "$(board_name)" in
-	draytek,vigor166)
+	draytek,vigor165|draytek,vigor166)
 		# SPI NOR and a plain image: the metadata check that
 		# sysupgrade has already done is all there is.
 		return 0
@@ -118,7 +118,7 @@ platform_do_upgrade() {
 	local cmd kernel=/tmp/kernel.eva
 
 	case "$(board_name)" in
-	draytek,vigor166)
+	draytek,vigor165|draytek,vigor166)
 		# One "firmware" partition behind the boot loader. The kernel
 		# splits it into kernel, rootfs and rootfs_data.
 		PART_NAME=firmware

@@ -199,7 +199,7 @@ avm,fritz7590ax-v2)
 		;;
 	esac
 	;;
-draytek,vigor166)
+draytek,vigor165|draytek,vigor166)
 	#
 	# A DSL modem with two Ethernet sockets, marked P1 and P2, and no
 	# WAN socket. Both are LAN, the uplink is the DSL line.
@@ -212,7 +212,18 @@ draytek,vigor166)
 	# ptm0.7, for instance.
 	#
 	ucidef_set_interface_lan "lan1 lan2"
-	ucidef_set_interface_wan "ptm0" "pppoe"
+
+	#
+	# The Vigor165 has a VRX518 and the drivers of the FRITZ!Box 7530, where
+	# the device is dsl0 and the modem is configured in /etc/config/network.
+	#
+	dsldev=ptm0
+	if [ "$(board_name)" = "draytek,vigor165" ]; then
+		dsldev=dsl0
+		ucidef_add_atm_bridge "1" "32" "llc" "bridged" "dsl"
+		ucidef_add_vdsl_modem "j" "b" ""
+	fi
+	ucidef_set_interface_wan "$dsldev" "pppoe"
 
 	#
 	# The unit's Ethernet address is in the last eight bytes of the boot
@@ -231,6 +242,14 @@ draytek,vigor166)
 		ucidef_set_network_device_mac lan2 "$mac"
 		ucidef_set_interface_macaddr "lan" "$mac"
 		ucidef_set_label_macaddr "$mac"
+		#
+		# The driver of the VRX518 gives dsl0 the same fixed address on
+		# every unit, so it needs one of its own.
+		#
+		if [ "$dsldev" = dsl0 ]; then
+			ucidef_set_network_device_mac dsl0 "$(macaddr_add "$mac" 1)"
+			ucidef_set_interface_macaddr "wan" "$(macaddr_add "$mac" 1)"
+		fi
 		;;
 	esac
 	;;
