@@ -62,7 +62,8 @@ define Target/Description
 	Build firmware images for Intel/Lantiq xRX500 (GRX350/GRX550) SoCs.
 	Devices: AVM FRITZ!Box 7560 (GRX350), AVM FRITZ!Box 7580 (GRX550),
 	AVM FRITZ!Box 7583 VDSL (GRX550), AVM FRITZ!Box 7590 (GRX550),
-	AVM FRITZ!Box 7590 AX and 7590 AX v2 (GRX550).
+	AVM FRITZ!Box 7590 AX and 7590 AX v2 (GRX550),
+	DrayTek Vigor165 and Vigor166 (GRX350).
 endef
 
 include $(INCLUDE_DIR)/target.mk
